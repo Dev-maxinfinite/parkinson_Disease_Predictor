@@ -1,0 +1,21 @@
+/* Custom styles to complement Tailwind */
+.gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.result-positive {
+    background: linear-gradient(135deg, #f56565 0%, #ed64a6 100%);
+}
+
+.result-negative {
+    background: linear-gradient(135deg, #48bb78 0%, #38b2ac 100%);
+}

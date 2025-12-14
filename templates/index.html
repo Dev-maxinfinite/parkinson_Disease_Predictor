@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkinson's Disease Detection System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-brain text-2xl"></i>
+                    <span class="text-2xl font-bold">NeuroDetect</span>
+                </div>
+                <div class="space-x-4">
+                    <a href="/" class="font-semibold hover:text-gray-200">Home</a>
+                    <a href="/predict" class="font-semibold hover:text-gray-200">Predict</a>
+                    <a href="/dashboard" class="font-semibold hover:text-gray-200">Dashboard</a>
+                    <a href="/history" class="font-semibold hover:text-gray-200">History</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-bold mb-6">Parkinson's Disease Detection System</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Advanced machine learning system for early detection of Parkinson's disease 
+                using voice measurements and biomedical data
+            </p>
+            <div class="space-x-4">
+                <a href="/predict" class="bg-white text-purple-700 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-vial mr-2"></i>Make Prediction
+                </a>
+                <a href="/dashboard" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-700 transition">
+                    <i class="fas fa-chart-bar mr-2"></i>View Dashboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-microphone-alt text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Voice Analysis</h3>
+                    <p class="text-gray-600">
+                        Analyze 22 different voice measurements including frequency, jitter, shimmer, and noise parameters.
+                    </p>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-robot text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI Prediction</h3>
+                    <p class="text-gray-600">
+                        Our Support Vector Machine (SVM) model provides accurate predictions with over 90% accuracy.
+                    </p>
+                </div>
+                <div class="card-hover bg-gray-50 p-8 rounded-xl shadow">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-database text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Data Management</h3>
+                    <p class="text-gray-600">
+                        Store and track all predictions with patient information for future reference and analysis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Preview -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-gray-800">System Overview</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Our system has been trained on comprehensive Parkinson's disease dataset 
+                    and provides reliable predictions for early detection.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">22</div>
+                    <div class="text-gray-600">Biomedical Features</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">90%+</div>
+                    <div class="text-gray-600">Model Accuracy</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">SVM</div>
+                    <div class="text-gray-600">Machine Learning Model</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">Real-time</div>
+                    <div class="text-gray-600">Prediction System</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-brain text-2xl"></i>
+                        <span class="text-xl font-bold">NeuroDetect</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Advanced Parkinson's Disease Detection System</p>
+                </div>
+                <div class="text-gray-400">
+                    <p>&copy; 2024 Parkinson's Detection System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

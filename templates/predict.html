@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Prediction - Parkinson's Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .feature-group {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        input:focus {
+            outline: none;
+            ring: 2px;
+            ring-color: #667eea;
+        }
+        .range-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-brain text-2xl"></i>
+                    <span class="text-2xl font-bold">NeuroDetect</span>
+                </div>
+                <div class="space-x-4">
+                    <a href="/" class="font-semibold hover:text-gray-200">Home</a>
+                    <a href="/predict" class="font-semibold hover:text-gray-200 border-b-2 border-white">Predict</a>
+                    <a href="/dashboard" class="font-semibold hover:text-gray-200">Dashboard</a>
+                    <a href="/history" class="font-semibold hover:text-gray-200">History</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8 text-center">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                    <i class="fas fa-vial mr-2"></i>Parkinson's Disease Prediction
+                </h1>
+                <p class="text-gray-600">
+                    Enter the 22 voice measurement parameters below for Parkinson's disease detection
+                </p>
+            </div>
+
+            <!-- Patient Information -->
+            <div class="card-hover bg-white p-6 rounded-xl shadow mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-user-circle mr-2"></i>Patient Information
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Patient Name (Optional)
+                        </label>
+                        <input type="text" name="patient_name" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Age (Optional)
+                        </label>
+                        <input type="number" name="patient_age" min="1" max="120"
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">
+                            Gender (Optional)
+                        </label>
+                        <select name="patient_gender" 
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prediction Form -->
+            <form id="predictionForm" class="space-y-8">
+                <!-- Basic Frequency Parameters -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-wave-square mr-2"></i>Basic Frequency Parameters
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Fo(Hz)
+                                <span class="text-xs text-gray-500">Average vocal fundamental frequency</span>
+                            </label>
+                            <input type="number" step="0.001" name="MDVP:Fo(Hz)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="119.992">
+                            <div class="text-xs text-gray-500 mt-1">Typical: 80-250 Hz</div>
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Fhi(Hz)
+                                <span class="text-xs text-gray-500">Maximum vocal fundamental frequency</span>
+                            </label>
+                            <input type="number" step="0.001" name="MDVP:Fhi(Hz)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="157.302">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Flo(Hz)
+                                <span class="text-xs text-gray-500">Minimum vocal fundamental frequency</span>
+                            </label>
+                            <input type="number" step="0.001" name="MDVP:Flo(Hz)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="74.997">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Jitter(%)
+                                <span class="text-xs text-gray-500">Percentage of frequency variation</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:Jitter(%)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.00784">
+                            <div class="text-xs text-gray-500 mt-1">Higher values indicate instability</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jitter Measurements -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-random mr-2"></i>Jitter Measurements
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Jitter(Abs)
+                                <span class="text-xs text-gray-500">Absolute jitter</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:Jitter(Abs)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.00007">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:RAP
+                                <span class="text-xs text-gray-500">Relative amplitude perturbation</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:RAP" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.00370">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:PPQ
+                                <span class="text-xs text-gray-500">Five-point period perturbation quotient</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:PPQ" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.00554">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                Jitter:DDP
+                                <span class="text-xs text-gray-500">Average absolute difference of differences</span>
+                            </label>
+                            <input type="number" step="0.000001" name="Jitter:DDP" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.01109">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shimmer Measurements -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-chart-line mr-2"></i>Shimmer Measurements
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Shimmer
+                                <span class="text-xs text-gray-500">Local shimmer</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:Shimmer" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.04374">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:Shimmer(dB)
+                                <span class="text-xs text-gray-500">Shimmer in decibels</span>
+                            </label>
+                            <input type="number" step="0.001" name="MDVP:Shimmer(dB)" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.426">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                Shimmer:APQ3
+                                <span class="text-xs text-gray-500">Three-point amplitude perturbation quotient</span>
+                            </label>
+                            <input type="number" step="0.000001" name="Shimmer:APQ3" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.02182">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                Shimmer:APQ5
+                                <span class="text-xs text-gray-500">Five-point amplitude perturbation quotient</span>
+                            </label>
+                            <input type="number" step="0.000001" name="Shimmer:APQ5" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.03130">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                MDVP:APQ
+                                <span class="text-xs text-gray-500">11-point amplitude perturbation quotient</span>
+                            </label>
+                            <input type="number" step="0.000001" name="MDVP:APQ" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.02971">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                Shimmer:DDA
+                                <span class="text-xs text-gray-500">Average absolute difference between consecutive differences</span>
+                            </label>
+                            <input type="number" step="0.000001" name="Shimmer:DDA" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.06545">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noise and Harmonic Measurements -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-volume-up mr-2"></i>Noise and Harmonic Measurements
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                NHR
+                                <span class="text-xs text-gray-500">Noise-to-harmonics ratio</span>
+                            </label>
+                            <input type="number" step="0.000001" name="NHR" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.02211">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                HNR
+                                <span class="text-xs text-gray-500">Harmonics-to-noise ratio</span>
+                            </label>
+                            <input type="number" step="0.001" name="HNR" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="21.033">
+                            <div class="text-xs text-gray-500 mt-1">Higher is better</div>
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                RPDE
+                                <span class="text-xs text-gray-500">Recurrence period density entropy</span>
+                            </label>
+                            <input type="number" step="0.000001" name="RPDE" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.414783">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                DFA
+                                <span class="text-xs text-gray-500">Detrended fluctuation analysis</span>
+                            </label>
+                            <input type="number" step="0.000001" name="DFA" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.815285">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nonlinear Measures -->
+                <div class="card-hover bg-white p-6 rounded-xl shadow">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">
+                        <i class="fas fa-project-diagram mr-2"></i>Nonlinear Measures
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                spread1
+                                <span class="text-xs text-gray-500">Nonlinear measure of fundamental frequency variation</span>
+                            </label>
+                            <input type="number" step="0.000001" name="spread1" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="-4.813031">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                spread2
+                                <span class="text-xs text-gray-500">Nonlinear measure of fundamental frequency variation</span>
+                            </label>
+                            <input type="number" step="0.000001" name="spread2" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.266482">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                D2
+                                <span class="text-xs text-gray-500">Correlation dimension</span>
+                            </label>
+                            <input type="number" step="0.000001" name="D2" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="2.301442">
+                        </div>
+
+                        <div class="feature-group p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">
+                                PPE
+                                <span class="text-xs text-gray-500">Pitch period entropy</span>
+                            </label>
+                            <input type="number" step="0.000001" name="PPE" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600"
+                                   value="0.284654">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
+                    <button type="button" id="sampleDataBtn" 
+                            class="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition flex items-center">
+                        <i class="fas fa-flask mr-2"></i>Load Sample Data
+                    </button>
+                    
+                    <div class="flex space-x-4">
+                        <button type="reset" 
+                                class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition flex items-center">
+                            <i class="fas fa-redo mr-2"></i>Clear All
+                        </button>
+                        
+                        <button type="submit" id="submitBtn"
+                                class="px-8 py-3 gradient-bg text-white rounded-lg hover:opacity-90 transition flex items-center">
+                            <i class="fas fa-calculator mr-2"></i>Analyze for Parkinson's
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="hidden mt-8 text-center">
+                <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-600"></div>
+                <p class="mt-2 text-gray-600">Processing your data...</p>
+            </div>
+
+            <!-- Results Section -->
+            <div id="result" class="mt-8 hidden"></div>
+
+            <!-- Information Card -->
+            <div class="mt-8 card-hover bg-blue-50 border border-blue-200 rounded-xl p-6">
+                <h3 class="text-lg font-bold text-blue-800 mb-2">
+                    <i class="fas fa-info-circle mr-2"></i>About These Parameters
+                </h3>
+                <p class="text-blue-700 mb-2">
+                    These 22 voice measurements are clinically proven indicators for Parkinson's disease detection.
+                    The model uses Support Vector Machine (SVM) with over 90% accuracy to analyze these parameters.
+                </p>
+                <ul class="text-blue-700 text-sm list-disc pl-5 space-y-1">
+                    <li>MDVP parameters measure fundamental frequency variations</li>
+                    <li>Jitter and shimmer measure voice stability</li>
+                    <li>NHR and HNR measure voice quality</li>
+                    <li>Nonlinear measures capture complex voice patterns</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-brain text-2xl"></i>
+                        <span class="text-xl font-bold">NeuroDetect</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">Advanced Parkinson's Disease Detection System</p>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    <p>For research and educational purposes only. Consult a healthcare professional for medical diagnosis.</p>
+                    <p class="mt-2">&copy; 2024 Parkinson's Detection System</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
